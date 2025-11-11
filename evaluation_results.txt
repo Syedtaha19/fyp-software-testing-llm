@@ -1,0 +1,8 @@
+FIXED EVALUATION V3 RESULTS - Checkpoint 6000 (Proper Extraction)
+================================================================================
+
+Samples: 100
+Precision: 58.69%
+Recall:    48.31%
+F1-Score:  51.23%
+BLEU:      11.73%

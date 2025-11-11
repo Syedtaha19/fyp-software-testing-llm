@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Data files
+dataset/
+results/
+final_adapter/
+*.tar.bz2
+*.txt.gz
+input.methods.txt
+output.tests.txt
+
+# Training outputs
+training.log
+*.log
+checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model files (too large for git)
+*.bin
+*.safetensors
+*.pth
+*.pt
+
+# Keep evaluation results for documentation
+!evaluation_results.txt
+!evaluation_samples.json
