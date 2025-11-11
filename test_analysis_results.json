@@ -1,0 +1,194 @@
+{
+  "total_samples": 10,
+  "compilable_count": 7,
+  "compilation_rate": 70.0,
+  "average_quality_score": 88.34956709956711,
+  "average_semantic_match": 60.8300906810759,
+  "assertion_types_distribution": {
+    "assertTrue": 3,
+    "assertFalse": 1,
+    "assertEquals": 1,
+    "assertNotNull": 3
+  },
+  "common_errors": {
+    "Unbalanced curly braces": 3,
+    "Unbalanced parentheses": 3,
+    "No assertions found in test": 3
+  },
+  "detailed_results": [
+    {
+      "sample_id": 1,
+      "compiles": true,
+      "quality_score": 100,
+      "semantic_match": 81.42857142857143,
+      "assertions": {
+        "types": {
+          "assertTrue": 2
+        },
+        "count": 2
+      },
+      "syntax_errors": [],
+      "recommendations": [
+        "Consider adding: assertNotNull"
+      ]
+    },
+    {
+      "sample_id": 2,
+      "compiles": false,
+      "quality_score": 63.154761904761905,
+      "semantic_match": 40.773809523809526,
+      "assertions": {
+        "types": {},
+        "count": 0
+      },
+      "syntax_errors": [
+        "Unbalanced curly braces",
+        "Unbalanced parentheses",
+        "No assertions found in test"
+      ],
+      "recommendations": [
+        "Fix 3 syntax error(s)",
+        "Add assertions to validate test behavior",
+        "Improve structural similarity to expected test pattern",
+        "Consider adding: assertTrue"
+      ]
+    },
+    {
+      "sample_id": 3,
+      "compiles": true,
+      "quality_score": 100,
+      "semantic_match": 84.28571428571429,
+      "assertions": {
+        "types": {
+          "assertTrue": 1
+        },
+        "count": 1
+      },
+      "syntax_errors": [],
+      "recommendations": [
+        "Consider adding: assertEquals"
+      ]
+    },
+    {
+      "sample_id": 4,
+      "compiles": true,
+      "quality_score": 100,
+      "semantic_match": 75.0,
+      "assertions": {
+        "types": {
+          "assertTrue": 2,
+          "assertFalse": 4
+        },
+        "count": 6
+      },
+      "syntax_errors": [],
+      "recommendations": [
+        "Consider adding: assertEquals"
+      ]
+    },
+    {
+      "sample_id": 5,
+      "compiles": false,
+      "quality_score": 57.18614718614719,
+      "semantic_match": 35.93073593073593,
+      "assertions": {
+        "types": {},
+        "count": 0
+      },
+      "syntax_errors": [
+        "Unbalanced curly braces",
+        "Unbalanced parentheses",
+        "No assertions found in test"
+      ],
+      "recommendations": [
+        "Fix 3 syntax error(s)",
+        "Add assertions to validate test behavior",
+        "Improve structural similarity to expected test pattern",
+        "Consider adding: assertEquals"
+      ]
+    },
+    {
+      "sample_id": 6,
+      "compiles": true,
+      "quality_score": 100,
+      "semantic_match": 92.85714285714286,
+      "assertions": {
+        "types": {
+          "assertEquals": 1
+        },
+        "count": 1
+      },
+      "syntax_errors": [],
+      "recommendations": []
+    },
+    {
+      "sample_id": 7,
+      "compiles": false,
+      "quality_score": 63.154761904761905,
+      "semantic_match": 40.773809523809526,
+      "assertions": {
+        "types": {},
+        "count": 0
+      },
+      "syntax_errors": [
+        "Unbalanced curly braces",
+        "Unbalanced parentheses",
+        "No assertions found in test"
+      ],
+      "recommendations": [
+        "Fix 3 syntax error(s)",
+        "Add assertions to validate test behavior",
+        "Improve structural similarity to expected test pattern",
+        "Consider adding: assertTrue"
+      ]
+    },
+    {
+      "sample_id": 8,
+      "compiles": true,
+      "quality_score": 100,
+      "semantic_match": 52.463054187192114,
+      "assertions": {
+        "types": {
+          "assertNotNull": 1
+        },
+        "count": 1
+      },
+      "syntax_errors": [],
+      "recommendations": [
+        "Consider adding: assertTrue"
+      ]
+    },
+    {
+      "sample_id": 9,
+      "compiles": true,
+      "quality_score": 100,
+      "semantic_match": 52.04081632653062,
+      "assertions": {
+        "types": {
+          "assertNotNull": 1
+        },
+        "count": 1
+      },
+      "syntax_errors": [],
+      "recommendations": [
+        "Consider adding: assertTrue"
+      ]
+    },
+    {
+      "sample_id": 10,
+      "compiles": true,
+      "quality_score": 100,
+      "semantic_match": 52.74725274725275,
+      "assertions": {
+        "types": {
+          "assertNotNull": 1
+        },
+        "count": 1
+      },
+      "syntax_errors": [],
+      "recommendations": [
+        "Consider adding: assertEquals, assertTrue"
+      ]
+    }
+  ]
+}
