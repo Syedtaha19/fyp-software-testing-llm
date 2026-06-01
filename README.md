@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10.19-blue.svg)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-orange.svg)
-![GPU](https://img.shields.io/badge/GPU-RTX%203060%2024GB-green.svg)
+![GPU](https://img.shields.io/badge/GPU-RTX%203090%2024GB-green.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 **Automated Java unit test generation using fine-tuned Llama-3.2-3B-Instruct with QLoRA**
@@ -48,7 +48,7 @@ public void testAdd() {
 - **Saves Development Time**: Automates tedious test writing
 - **Improves Code Coverage**: Generates comprehensive test cases
 - **Maintains Quality**: Produces readable, standard-compliant tests
-- **Accessible Training**: Costs only $3-5 to train on cloud GPUs
+- **Accessible Training**: Costs only ~$5 USD (final training run) to train on cloud GPUs
 
 ---
 
@@ -96,9 +96,11 @@ public void testAdd() {
 | **Optimizer** | Paged AdamW 8-bit | Memory-efficient |
 | **Scheduler** | Cosine with 3% warmup | Smooth learning rate decay |
 
-**Hardware Used:** NVIDIA RTX 3060 24GB
+**Hardware Used:** NVIDIA RTX 3090 24GB
 **Training Time:** ~10 hours
-**Total Cost:** $3-4 USD on Vast.ai
+**Total Cost:** ~$5 USD on Vast.ai (final training run)
+
+Total project cost across all pilot experiments and the final run was approximately $110 USD.
 
 ---
 
@@ -144,9 +146,9 @@ Evaluated on 100 held-out test samples:
 
 ### Prerequisites
 
-- **GPU**: NVIDIA RTX 3060 24GB (or any GPU with 12GB+ VRAM)
+- **GPU**: NVIDIA RTX 3090 24GB (or any GPU with 12GB+ VRAM)
 - **Storage**: 80GB free space
-- **Budget**: $10-20 for cloud GPU rental
+- **Budget**: ~$5-10 USD for cloud GPU rental
 
 ### Installation & Training
 
@@ -162,35 +164,46 @@ Evaluated on 100 held-out test samples:
 ### Using the Fine-tuned Model
 
 ```python
-from transformers import AutoTokenizer, AutoModelForCausalLM
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
-# Load base model
 base_model = AutoModelForCausalLM.from_pretrained(
-    "meta-llama/Llama-3.2-3B-Instruct"
+    "meta-llama/Llama-3.2-3B-Instruct",
+    device_map="auto",
+    torch_dtype=torch.bfloat16
 )
-tokenizer = AutoTokenizer.from_pretrained(
-    "meta-llama/Llama-3.2-3B-Instruct"
-)
-
-# Load adapter
 model = PeftModel.from_pretrained(base_model, "./final_adapter")
+tokenizer = AutoTokenizer.from_pretrained("./final_adapter")
 
-# Generate test case for any Java method
-focal_method = """
-public boolean isPrime(int n) {
-    if (n <= 1) return false;
-    for (int i = 2; i * i <= n; i++) {
-        if (n % i == 0) return false;
-    }
-    return true;
-}
-"""
+focal_method = """public int add(int a, int b) { return a + b; }"""
 
-inputs = tokenizer(focal_method, return_tensors="pt")
-outputs = model.generate(**inputs, max_new_tokens=512, temperature=0.7)
-test_case = tokenizer.decode(outputs[0], skip_special_tokens=True)
-print(test_case)
+messages = [
+    {"role": "system", "content": "You are a precise Java unit-test generator using JUnit 5."},
+    {"role": "user", "content": f"""Generate a complete JUnit test method for the focal method below.
+
+Requirements:
+- Use @Test annotation
+- Test method name should describe what is being tested
+- Include necessary setup and initialization
+- Use appropriate JUnit assertions
+
+Focal Method:
+{focal_method}"""}
+]
+
+prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+
+with torch.no_grad():
+    outputs = model.generate(
+        **inputs,
+        max_new_tokens=512,
+        do_sample=False,
+        pad_token_id=tokenizer.eos_token_id
+    )
+
+print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 ```
 
 ### Training Your Own Model
@@ -221,8 +234,8 @@ python evaluate_model.py
 | **Fine-tuning** | QLoRA with 4-bit quantization |
 | **Framework** | PyTorch 2.0+, Hugging Face Transformers |
 | **Libraries** | PEFT, TRL, bitsandbytes |
-| **Dataset** | Microsoft Methods2Test (250K pairs) |
-| **Hardware** | NVIDIA RTX 3060 24GB |
+| **Dataset** | Microsoft Methods2Test (624K raw → 472K curated) |
+| **Hardware** | NVIDIA RTX 3090 24GB |
 | **Platform** | Vast.ai cloud GPU rental |
 
 ---

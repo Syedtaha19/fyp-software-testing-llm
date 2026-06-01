@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10.19-blue.svg)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-orange.svg)
-![GPU](https://img.shields.io/badge/GPU-RTX%203060%2024GB-green.svg)
+![GPU](https://img.shields.io/badge/GPU-RTX%203090%2024GB-green.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 **Complete setup guide for fine-tuning Llama-3.2-3B-Instruct with QLoRA on Vast.ai**
@@ -51,7 +51,7 @@
 - Computer with internet connection
 - Credit/debit card (Vast.ai credits)
 - Basic terminal knowledge
-- ~$10-20 USD budget
+- ~$10 USD budget
 
 </td>
 <td width="50%">
@@ -79,7 +79,7 @@
 # 2. Generate SSH key and add to Vast.ai
 ssh-keygen -t ed25519
 
-# 3. Rent RTX 3060 24GB with pytorch/pytorch:24.10-py3 image
+# 3. Rent RTX 3090 24GB with pytorch/pytorch:24.10-py3 image
 # 4. Connect to instance
 ssh -p [PORT] root@[IP] -L 8080:localhost:8080
 
@@ -146,7 +146,7 @@ scp -P [PORT] -r root@[IP]:/workspace/finetuning/final_adapter ./
 3. **Select "Billing"** from the dropdown menu
 4. **Click "Add Credit"**
 5. **Enter amount:**
-   - Recommended: $20 USD (enough for 10-15 hours of RTX 3060 usage)
+   - Recommended: $20 USD (enough for 10-15 hours of RTX 3090 usage)
    - You can add more later if needed
 6. **Enter payment details:**
    - Credit/debit card number
@@ -156,7 +156,7 @@ scp -P [PORT] -r root@[IP]:/workspace/finetuning/final_adapter ./
 7. **Click "Add Funds"**
 8. **Verify the credit** appears in your account balance
 
-> **💡 Tip:** Vast.ai charges per hour. RTX 3060 24GB typically costs $0.20-$0.50/hour depending on availability.
+> **💡 Tip:** Vast.ai charges per hour. RTX 3090 24GB typically costs $0.40-$0.60/hour depending on availability.
 
 </details>
 
@@ -247,7 +247,7 @@ scp -P [PORT] -r root@[IP]:/workspace/finetuning/final_adapter ./
 
 1. **Click "Search"** in the top navigation bar
 2. **Set filters:**
-   - **GPU Type:** Select "RTX 3060" (or type "3060" in search)
+   - **GPU Type:** Select "RTX 3090" (or type "3090" in search)
    - **VRAM:** 24 GB
    - **Storage:** 80 GB minimum
    - **Sort by:** "Price: Low to High"
@@ -336,7 +336,7 @@ df -h
 ```
 
 **Expected output:**
-- `nvidia-smi` should show RTX 3060 with 24GB VRAM
+- `nvidia-smi` should show RTX 3090 with 24GB VRAM
 - `python3 --version` should show Python 3.12.x (we'll install 3.10.19 later)
 - `df -h` should show ~80GB total space
 
@@ -550,7 +550,7 @@ ls -lh *.txt
 wc -l input.methods.txt
 wc -l output.tests.txt
 
-# Both should have the same number of lines (around 250,000)
+# Both should have the same number of lines (around 624,000)
 
 # View first few lines
 head -3 input.methods.txt
@@ -597,17 +597,17 @@ python curate_dataset.py \
 ================================================================================
 CURATION SUMMARY
 ================================================================================
-Total input pairs: 250,000
+Total input pairs: 624,022
 Filtered out:
-  - No @Test annotation: 15,000
-  - No assertions: 8,000
-  - Token filter rejected: 45,000
-  - Duplicates: 12,000
+  - No @Test annotation: 3
+  - No assertions: 142,532
+  - Token filter rejected: 554
+  - Duplicates: 8,249
 
-Kept: 170,000 (68.0%)
-  - Train: 144,500
-  - Validation: 8,500
-  - Test: 17,000
+Kept: 472,684 (75.7%)
+  - Train: ~401,781
+  - Validation: ~23,634
+  - Test: ~47,269
 ================================================================================
 ✓ DATASET READY FOR TRAINING!
 ================================================================================
@@ -663,7 +663,7 @@ tail -f training.log
 CLEARING GPU MEMORY
 ================================================================================
 ✓ GPU memory cleared
-  - Device: NVIDIA GeForce RTX 3060
+  - Device: NVIDIA GeForce RTX 3090
   - Available memory: 24.00 GB
 
 ================================================================================
@@ -1045,13 +1045,13 @@ df -h /workspace
 
 ### 💰 Approximate costs for full pipeline
 
-| Step | Duration | GPU Usage | Cost @ $0.30/hr |
+| Step | Duration | GPU Usage | Cost @ $0.50/hr |
 |:-----|:--------:|:---------:|:---------------:|
-| 🔧 Setup & Installation | 30 min | ✅ Yes | $0.15 |
+| 🔧 Setup & Installation | 30 min | ✅ Yes | $0.25 |
 | 📊 Dataset Curation | 2 hours | ❌ No (CPU) | $0.00 |
-| 🚀 Training | 10 hours | ✅ Yes | $3.00 |
-| 📈 Evaluation | 1 hour | ✅ Yes | $0.30 |
-| **📦 Total** | **~13.5 hrs** | | **~$3.45** |
+| 🚀 Training | 10 hours | ✅ Yes | ~$5.00 |
+| 📈 Evaluation | 1 hour | ✅ Yes | $0.50 |
+| **📦 Total** | **~13.5 hrs** | | **~$5.75** |
 
 </div>
 
@@ -1065,13 +1065,12 @@ df -h /workspace
 - Stop instance during dataset curation (CPU-only task)
 - Choose GPUs with lower hourly rates
 - Monitor and destroy instance immediately after completion
-- Use cheaper alternatives like RTX 3060 instead of A100
+- Use cheaper alternatives like RTX 3090 instead of A100
 
 **Cost comparison:**
 | GPU Model | VRAM | Typical Rate | Full Pipeline Cost |
 |-----------|------|--------------|-------------------|
-| RTX 3060 | 24GB | $0.20-0.30/hr | $2.70-$4.05 |
-| RTX 3080 | 12GB | $0.30-0.40/hr | $3.30-$4.40 |
+| RTX 3080 | 10GB | $0.30-0.40/hr | $3.30-$4.40 |
 | RTX 3090 | 24GB | $0.40-0.60/hr | $4.40-$6.60 |
 | RTX 4090 | 24GB | $0.60-0.90/hr | $6.60-$9.90 |
 | A100 | 40GB | $1.00-1.50/hr | $11.00-$16.50 |
@@ -1114,7 +1113,7 @@ scp -P [PORT] -r root@[IP]:/workspace/finetuning/final_adapter ./
 Yes! The code will work on any NVIDIA GPU with:
 - Minimum 12GB VRAM (for 4-bit quantization)
 - CUDA support
-- Recommended: RTX 3060/3090, A100, or similar
+- Recommended: RTX 3090, A100, or similar
 
 Just adjust batch size in `config.py` if you have less VRAM.
 
@@ -1126,7 +1125,6 @@ Just adjust batch size in `config.py` if you have less VRAM.
 <br>
 
 **Typical training times:**
-- RTX 3060 24GB: ~10-12 hours
 - RTX 3090 24GB: ~8-10 hours
 - A100 40GB: ~6-8 hours
 
@@ -1176,20 +1174,37 @@ If using spot instances (cheaper but interruptible):
 After downloading the adapter:
 
 ```python
-from transformers import AutoTokenizer, AutoModelForCausalLM
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
-# Load base model
-base_model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-3.2-3B-Instruct")
-tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-3.2-3B-Instruct")
-
-# Load adapter
+base_model = AutoModelForCausalLM.from_pretrained(
+    "meta-llama/Llama-3.2-3B-Instruct",
+    device_map="auto",
+    torch_dtype=torch.bfloat16
+)
 model = PeftModel.from_pretrained(base_model, "./final_adapter")
+tokenizer = AutoTokenizer.from_pretrained("./final_adapter")
 
-# Generate
-inputs = tokenizer("Your focal method here", return_tensors="pt")
-outputs = model.generate(**inputs, max_new_tokens=512)
-print(tokenizer.decode(outputs[0]))
+focal_method = """public int add(int a, int b) { return a + b; }"""
+
+messages = [
+    {"role": "system", "content": "You are a precise Java unit-test generator using JUnit 5."},
+    {"role": "user", "content": f"Generate a complete JUnit test method for:\n{focal_method}"}
+]
+
+prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+
+with torch.no_grad():
+    outputs = model.generate(
+        **inputs,
+        max_new_tokens=512,
+        do_sample=False,
+        pad_token_id=tokenizer.eos_token_id
+    )
+
+print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 ```
 
 </details>
@@ -1267,7 +1282,7 @@ If you encounter issues:
 - [ ] Added credits ($20+)
 - [ ] Generated SSH key
 - [ ] Added SSH key to Vast.ai
-- [ ] Created RTX 3060 instance
+- [ ] Created RTX 3090 instance
 - [ ] Connected via SSH
 - [ ] Created `/workspace/finetuning` directory
 - [ ] Created Python 3.10 virtual environment
@@ -1314,7 +1329,7 @@ If you encounter issues:
 | **Python** | 3.10.19 |
 | **PyTorch** | 2.0+ |
 | **Transformers** | 4.40.0+ |
-| **GPU** | NVIDIA RTX 3060 24GB |
+| **GPU** | NVIDIA RTX 3090 24GB |
 | **Model** | Llama-3.2-3B-Instruct |
 | **Method** | QLoRA (4-bit) |
 

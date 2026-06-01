@@ -22,6 +22,10 @@ output.tests.txt
 training.log
 *.log
 checkpoints/
+checkpoint-*/
+
+# Claude Code settings
+.claude/
 
 # IDE
 .vscode/

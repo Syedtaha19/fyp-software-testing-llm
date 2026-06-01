@@ -25,7 +25,7 @@ ssh-keygen -t ed25519
 
 ## 2. Create Instance (2 minutes)
 ```bash
-# Filters: RTX 3060, 24GB VRAM, 80GB storage
+# Filters: RTX 3090, 24GB VRAM, 80GB storage
 # Image: pytorch/pytorch:24.10-py3
 # Click RENT → Start instance
 # Copy SSH command

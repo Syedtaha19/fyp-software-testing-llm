@@ -307,6 +307,7 @@ print()
 print("Inference example:")
 print("-" * 40)
 print("""
+import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
 
@@ -318,15 +319,24 @@ base_model = AutoModelForCausalLM.from_pretrained(
 model = PeftModel.from_pretrained(base_model, "./final_adapter")
 tokenizer = AutoTokenizer.from_pretrained("./final_adapter")
 
-# Generate
-inputs = tokenizer(prompt, return_tensors="pt").to("cuda")
-outputs = model.generate(
-    **inputs,
-    max_new_tokens=512,
-    temperature=0.2,
-    top_p=0.9,
-    do_sample=True,
-    pad_token_id=tokenizer.eos_token_id
-)
+focal_method = \"\"\"public int add(int a, int b) { return a + b; }\"\"\"
+
+messages = [
+    {"role": "system", "content": "You are a precise Java unit-test generator using JUnit 5."},
+    {"role": "user", "content": f"Generate a complete JUnit test method for:\\n{focal_method}"}
+]
+
+prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+
+with torch.no_grad():
+    outputs = model.generate(
+        **inputs,
+        max_new_tokens=512,
+        do_sample=False,
+        pad_token_id=tokenizer.eos_token_id
+    )
+
+print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 """)
 print("=" * 80)
