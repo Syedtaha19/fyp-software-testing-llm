@@ -1111,7 +1111,7 @@ scp -P [PORT] -r root@[IP]:/workspace/finetuning/final_adapter ./
 <br>
 
 Yes! The code will work on any NVIDIA GPU with:
-- Minimum 12GB VRAM (for 4-bit quantization)
+- Minimum 16GB VRAM for training (24GB recommended); 12GB may suffice for inference only
 - CUDA support
 - Recommended: RTX 3090, A100, or similar
 

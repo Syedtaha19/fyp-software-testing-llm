@@ -36,10 +36,9 @@ public int add(int a, int b) {
 
 // Output: Generated Test Case
 @Test
-public void testAdd() {
-    assertEquals(5, add(2, 3));
-    assertEquals(0, add(0, 0));
-    assertEquals(-1, add(-3, 2));
+public void testAdd_PositiveNumbers_ReturnsCorrectSum() {
+    Calculator calc = new Calculator();
+    assertEquals(5, calc.add(2, 3));
 }
 ```
 
@@ -146,7 +145,7 @@ Evaluated on 100 held-out test samples:
 
 ### Prerequisites
 
-- **GPU**: NVIDIA RTX 3090 24GB (or any GPU with 12GB+ VRAM)
+- **GPU**: NVIDIA RTX 3090 24GB (16GB+ VRAM minimum; 24GB recommended for training)
 - **Storage**: 80GB free space
 - **Budget**: ~$5-10 USD for cloud GPU rental
 
@@ -155,7 +154,7 @@ Evaluated on 100 held-out test samples:
 **Full guide:** [SETUP_GUIDE.md](SETUP_GUIDE.md) (comprehensive, beginner-friendly)
 **Quick start:** [QUICKSTART.md](QUICKSTART.md) (for experienced users)
 
-**Estimated time:** 15 hours total (mostly unattended training)
+**Estimated time:** ~15 hours total (approximately 2 hours dataset preparation, ~10 hours training, ~1 hour evaluation, plus setup overhead)
 
 ---
 
